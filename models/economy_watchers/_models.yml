@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: di
+  - name: diffusion_indexes_by_region_monthly
     columns:
       - name: adjustment
         data_tests:
@@ -25,7 +25,7 @@ models:
           - accepted_values:
               arguments:
                 values: [合計, 家計動向関連, 企業動向関連, 雇用関連]
-      - name: di
+      - name: diffusion_index
         data_tests: [not_null]
   - name: comments
     columns:

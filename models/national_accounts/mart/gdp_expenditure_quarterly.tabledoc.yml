@@ -19,7 +19,7 @@ description:
     - Real values use the chain-linking method, and the base year is given in unit. Because of chain-linking, the components of real values do not add up to the total
     - item is the hierarchy of headings in the statistical table joined with " > ", as in "民間最終消費支出 > 家計最終消費支出". Totals and components appear as separate rows, so summing them double counts
     - Seasonally adjusted series are revised back to 1994 with every release, and the original series are revised for the most recent several years. release is the release included
-primary_key: [measure, adjustment, frequency, period_start, item]
+primary_key: [measure, adjustment, frequency, period_start_date, item]
 sources: [files_sokuhou]
 columns:
   - name: release

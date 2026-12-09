@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 景気判断理由集
-description: |-
-  内閣府の景気ウォッチャー調査の（参考）景気判断理由集です。景気ウォッチャー（街角の小売店・飲食店・企業・職業紹介の担当者など）が景気の判断に添えたコメントを、1 行 1 回答で収録します。2010 年 1 月の調査から、毎月追加します（CSV が公開されている月）。
+title:
+  ja: 景気判断理由集
+  en: Reasons for judgments (survey comments)
+description:
+  ja: |-
+    内閣府の景気ウォッチャー調査の（参考）景気判断理由集です。景気ウォッチャー（街角の小売店・飲食店・企業・職業紹介の担当者など）が景気の判断に付けたコメントを、1 行 1 回答で収録します。2010 年 1 月の調査から、毎月追加します（CSV が公開されている月）。
 
-  - judgment が current の行は現状判断、outlook の行は先行き判断のコメントです
-  - mark は景気の判断の記号（◎ 良くなっている、○ やや良くなっている、□ 変わらない、▲ やや悪くなっている、× 悪くなっている）で、assessment はその意味です
-  - region は回答者の地域、field は分野、industry は業種・職種（回答者の立場）です。reason は判断の理由（来客数の動き、受注量や販売量の動き など）で、現状判断だけにあります
-  - 判断理由集には、主だった回答と特徴的な回答だけが載っています。全回答ではありません
+    - judgment が current の行は現状判断、outlook の行は先行き判断のコメントです
+    - mark は景気の判断の記号（◎ 良くなっている、○ やや良くなっている、□ 変わらない、▲ やや悪くなっている、× 悪くなっている）で、assessment はその意味です
+    - region は回答者の地域、field は分野、industry は業種・職種（回答者の立場）です。reason は判断の理由（来客数の動き、受注量や販売量の動き など）で、現状判断だけにあります
+    - 判断理由集には、主だった回答と特徴的な回答だけが載っています。全回答ではありません
+  en: |-
+    The supplementary summary of reasons for judgments from the Economy Watchers Survey by the Cabinet Office. It holds the comments that economy watchers (people in retail shops, restaurants, companies, and employment agencies in the community) attached to their judgments of the economy, one row per response. Rows are added every month from the January 2010 survey, for the months in which the CSV is published.
+
+    - Rows with judgment = current are comments on the current conditions, and rows with outlook are comments on the future outlook
+    - mark is the symbol of the judgment (◎ improving, ○ slightly improving, □ unchanged, ▲ slightly worsening, × worsening), and assessment is its meaning
+    - region is the respondent's region, field is the field, and industry is the industry or occupation (the respondent's position). reason is the reason for the judgment (for example, the trend in customer traffic, or in orders or sales volume), and only current-conditions rows have it
+    - The summary only includes major and characteristic responses. It does not include all responses
 primary_key: [survey_month, judgment, line_number]
 sources:
   - id: watcher_index

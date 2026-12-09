@@ -1,12 +1,21 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: cao
-title: 内閣府
-description: |-
-  内閣府が公開する経済統計です。四半期別 GDP 速報（national_accounts）、県民経済計算（prefectural_accounts）、景気ウォッチャー調査（economy_watchers）を収録しています。行政事業レビューのシートが関係する計画・通知等として挙げる内閣府のサイトの PDF も、ページごとの本文を持ちます。
+title:
+  ja: 内閣府
+  en: Cabinet Office
+description:
+  ja: |-
+    内閣府が公開する経済統計です。四半期別 GDP 速報（national_accounts）、県民経済計算（prefectural_accounts）、景気ウォッチャー調査（economy_watchers）を収録しています。行政事業レビューのシートが関係する計画・通知等として挙げる内閣府のサイトの PDF も、ページごとの本文を持ちます。
 
-  四半期別 GDP 速報は、国内総生産（支出側）と各需要項目の名目・実質の実額とデフレーターを、1994 年からの四半期・年度・暦年で持ちます。県民経済計算は、都道府県・政令指定都市の県内総生産（生産側・支出側）、県民所得、1 人当たり県民所得、就業者数などを年度で持ちます。景気ウォッチャー調査は、現状判断と先行き判断の DI を全国の分野・業種別と地域別に月次で持ち、景気判断理由集のコメントを 1 回答 1 行で持ちます。どれも毎月、最新の公表を取得します。
+    四半期別 GDP 速報は、国内総生産（支出側）と各需要項目の名目・実質の実額とデフレーターを、1994 年からの四半期・年度・暦年で持ちます。県民経済計算は、都道府県・政令指定都市の県内総生産（生産側・支出側）、県民所得、1 人当たり県民所得、就業者数などを年度で持ちます。景気ウォッチャー調査は、現状判断と先行き判断の DI を全国の分野・業種別と地域別に月次で持ち、景気判断理由集のコメントを 1 回答 1 行で持ちます。どれも毎月、最新の公表を取得します。
 
-  出典：内閣府 国民経済計算（GDP統計）、内閣府 景気ウォッチャー調査（https://www.esri.cao.go.jp/jp/sna/menu.html、https://www5.cao.go.jp/keizai3/watcher/watcher_menu.html）を加工して作成
+    出典：内閣府 国民経済計算（GDP統計）、内閣府 景気ウォッチャー調査（https://www.esri.cao.go.jp/jp/sna/menu.html、https://www5.cao.go.jp/keizai3/watcher/watcher_menu.html）を加工して作成
+  en: |-
+    Economic statistics published by the Cabinet Office. The dataset contains the Quarterly Estimates of GDP (national_accounts), the Annual Report on Prefectural Accounts (prefectural_accounts), and the Economy Watchers Survey (economy_watchers). It also has the text of each page of the Cabinet Office PDFs that the Administrative Project Review sheets cite as related plans and notices.
+
+    The Quarterly Estimates of GDP hold nominal and real amounts and deflators for gross domestic product (expenditure approach) and each demand component, by quarter, fiscal year, and calendar year from 1994. The prefectural accounts hold gross prefectural product (production and expenditure approaches), prefectural income, per capita prefectural income, and the number of persons employed, by fiscal year, for prefectures and designated cities. The Economy Watchers Survey holds the diffusion indexes (DI) of current conditions and future outlook monthly, by sector and industry nationwide and by region, and the comments from the survey's summary of reasons for judgments, one row per response. All of them fetch the latest release every month.
+
+    Source: Compiled from the Cabinet Office National Accounts (GDP Statistics) and the Cabinet Office Economy Watchers Survey (https://www.esri.cao.go.jp/jp/sna/menu.html, https://www5.cao.go.jp/keizai3/watcher/watcher_menu.html)
 image: cover.png
 topics:
   - 内閣府

@@ -1,13 +1,24 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 景気ウォッチャー調査 DI
-description: |-
-  内閣府の景気ウォッチャー調査の DI（景気の現状判断・先行き判断）の推移です。1 行が 1 系列の 1 か月です。
+title:
+  ja: 景気ウォッチャー調査 DI
+  en: Economy Watchers Survey diffusion indexes
+description:
+  ja: |-
+    内閣府の景気ウォッチャー調査の DI（景気の現状判断・先行き判断）の推移です。1 行が 1 系列の 1 か月です。
 
-  - adjustment が seasonally_adjusted の行は季節調整値で、全国の分野別（2002 年 1 月から）と地域別の合計を持ちます。original の行は原数値で、全国の分野・業種別（2000 年 1 月から）と、地域別の合計・家計動向関連（2000 年 10 月から）を持ちます
-  - judgment は current（現状判断、3 か月前と比べた方向性）、outlook（先行き判断、2〜3 か月先の方向性）、current_level（現状判断の水準）です
-  - DI は 5 段階の回答に点数（良くなっている 1、やや良くなっている 0.75、変わらない 0.5、やや悪くなっている 0.25、悪くなっている 0）を付けて、構成比を掛けて足したものです。50 が横ばいを表します
-  - 全国の行は region が 全国 です。field が 合計 の行は家計動向関連・企業動向関連・雇用関連を合わせた値です。sector は業種で、分野全体の行は NULL です
-  - 季節調整値は年に一度遡って改定されます
+    - adjustment が seasonally_adjusted の行は季節調整値で、全国の分野別（2002 年 1 月から）と地域別の合計を持ちます。original の行は原数値で、全国の分野・業種別（2000 年 1 月から）と、地域別の合計・家計動向関連（2000 年 10 月から）を持ちます
+    - judgment は current（現状判断、3 か月前と比較した方向性）、outlook（先行き判断、2〜3 か月先の方向性）、current_level（現状判断の水準）です
+    - DI は 5 段階の回答に点数（良くなっている 1、やや良くなっている 0.75、変わらない 0.5、やや悪くなっている 0.25、悪くなっている 0）を付けて、構成比を掛けて合計したものです。50 が横ばいを表します
+    - 全国の行は region が 全国 です。field が 合計 の行は家計動向関連・企業動向関連・雇用関連を合わせた値です。sector は業種で、分野全体の行は NULL です
+    - 季節調整値は年に一度遡って改定されます
+  en: |-
+    Time series of the diffusion indexes (DI) of the Cabinet Office Economy Watchers Survey, for current conditions and future outlook. Each row is one series in one month.
+
+    - Rows with adjustment = seasonally_adjusted are seasonally adjusted values, with national figures by field (from January 2002) and regional totals. Rows with original are unadjusted values, with national figures by field and industry (from January 2000) and regional totals and household activity (from October 2000)
+    - judgment is current (current conditions, direction compared with three months earlier), outlook (future outlook, direction two to three months ahead), or current_level (level of current conditions)
+    - The DI is calculated by assigning scores to the five answer choices (improving 1, slightly improving 0.75, unchanged 0.5, slightly worsening 0.25, worsening 0), multiplying each by its share of responses, and summing. A value of 50 means no change
+    - Rows for the whole country have region 全国. Rows with field 合計 combine household activity, business activity, and employment. sector is the industry, and is NULL for rows covering a whole field
+    - Seasonally adjusted values are revised retroactively once a year
 sources: [watcher_menu]
 columns:
   - name: adjustment

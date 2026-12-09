@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: gross_domestic_product_expenditure_quarterly
+  - name: gdp_expenditure_quarterly
     columns:
       - name: measure
         data_tests:

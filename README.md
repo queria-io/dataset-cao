@@ -28,7 +28,7 @@
 
 | テーブル | 内容 |
 | --- | --- |
-| `national_accounts.gross_domestic_product_expenditure_quarterly` | 1 行が 1 項目の 1 期。名目・実質・デフレーター、原系列・季節調整系列、四半期・年度・暦年 |
+| `national_accounts.gdp_expenditure_quarterly` | 1 行が 1 項目の 1 期。名目・実質・デフレーター、原系列・季節調整系列、四半期・年度・暦年 |
 | `prefectural_accounts.indicators_by_prefecture_annual` | 1 行が 1 表の 1 項目・1 地域・1 年度。総括表 11 表と主要系列表 5 表 |
 | `economy_watchers.diffusion_indexes_by_region_monthly` | 1 行が 1 系列の 1 か月。現状判断・先行き判断・現状の水準の DI |
 | `economy_watchers.comments` | 1 行が景気判断理由集の 1 回答 |
@@ -44,7 +44,7 @@
 ```sql
 SELECT period_start_date, value,
        round(100 * (value / lag(value) OVER (ORDER BY period_start_date) - 1), 1) AS qoq_pct
-FROM cao.national_accounts.gross_domestic_product_expenditure_quarterly
+FROM cao.national_accounts.gdp_expenditure_quarterly
 WHERE measure = 'real' AND adjustment = 'seasonally_adjusted'
   AND item = '国内総生産(支出側)'
 ORDER BY period_start_date DESC

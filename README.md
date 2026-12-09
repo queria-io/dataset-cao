@@ -2,11 +2,11 @@
 
 内閣府が公開する経済統計を SQL で検索できるテーブルにしたデータセットです。四半期別 GDP 速報、県民経済計算、景気ウォッチャー調査を収録しています。
 
-## 四半期別 GDP 速報（sna）
+## 四半期別 GDP 速報（national_accounts）
 
 [四半期別GDP速報](https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/files_sokuhou.html)の「国内総生産（支出側）及び各需要項目」です。最新の速報の名目・実質の実額とデフレーターを、1994 年からの四半期・年度・暦年で収録します。季節調整系列は速報のたびに 1994 年まで遡って改定されるので、毎回最新の速報だけで作り直します。
 
-## 県民経済計算（pref_accounts）
+## 県民経済計算（prefectural_accounts）
 
 [県民経済計算](https://www.esri.cao.go.jp/jp/sna/data/data_list/kenmin/files/files_kenmin.html)の総括表と主要系列表です。都道府県・地域ブロック・政令指定都市の県内総生産（生産側・支出側）、経済活動別県内総生産、県民所得、1 人当たり県民所得、総人口、就業者数などを年度で収録します。公表のたびに過去の年度まで遡って改定されるので、毎回最新の公表だけで作り直します。
 
@@ -28,9 +28,9 @@
 
 | テーブル | 内容 |
 | --- | --- |
-| `sna.gdp_expenditure` | 1 行が 1 項目の 1 期。名目・実質・デフレーター、原系列・季節調整系列、四半期・年度・暦年 |
-| `pref_accounts.observations` | 1 行が 1 表の 1 項目・1 地域・1 年度。総括表 11 表と主要系列表 5 表 |
-| `economy_watchers.di` | 1 行が 1 系列の 1 か月。現状判断・先行き判断・現状の水準の DI |
+| `national_accounts.gross_domestic_product_expenditure_quarterly` | 1 行が 1 項目の 1 期。名目・実質・デフレーター、原系列・季節調整系列、四半期・年度・暦年 |
+| `prefectural_accounts.indicators_by_prefecture_annual` | 1 行が 1 表の 1 項目・1 地域・1 年度。総括表 11 表と主要系列表 5 表 |
+| `economy_watchers.diffusion_indexes_by_region_monthly` | 1 行が 1 系列の 1 か月。現状判断・先行き判断・現状の水準の DI |
 | `economy_watchers.comments` | 1 行が景気判断理由集の 1 回答 |
 
 - 項目（item）は「民間最終消費支出 > 家計最終消費支出」のように、統計表の見出しの階層を「 > 」でつないだものです。合計と内訳の行が並んでいるので、足し合わせると重複します
@@ -42,12 +42,12 @@
 実質 GDP（季節調整系列）の前期比:
 
 ```sql
-SELECT period_start, value,
-       round(100 * (value / lag(value) OVER (ORDER BY period_start) - 1), 1) AS qoq_pct
-FROM cao.sna.gdp_expenditure
+SELECT period_start_date, value,
+       round(100 * (value / lag(value) OVER (ORDER BY period_start_date) - 1), 1) AS qoq_pct
+FROM cao.national_accounts.gross_domestic_product_expenditure_quarterly
 WHERE measure = 'real' AND adjustment = 'seasonally_adjusted'
   AND item = '国内総生産(支出側)'
-ORDER BY period_start DESC
+ORDER BY period_start_date DESC
 LIMIT 8;
 ```
 
@@ -55,10 +55,10 @@ LIMIT 8;
 
 ```sql
 SELECT area_name, value AS income_thousand_yen
-FROM cao.pref_accounts.observations
+FROM cao.prefectural_accounts.indicators_by_prefecture_annual
 WHERE table_kind = 'summary' AND table_title = '1人当たり県民所得'
   AND area_type = 'prefecture'
-  AND fiscal_year = (SELECT max(fiscal_year) FROM cao.pref_accounts.observations)
+  AND fiscal_year = (SELECT max(fiscal_year) FROM cao.prefectural_accounts.indicators_by_prefecture_annual)
 ORDER BY value DESC
 LIMIT 10;
 ```
@@ -66,8 +66,8 @@ LIMIT 10;
 地域別の景気の現状判断 DI（季節調整値）:
 
 ```sql
-SELECT survey_month, region, di
-FROM cao.economy_watchers.di
+SELECT survey_month, region, diffusion_index
+FROM cao.economy_watchers.diffusion_indexes_by_region_monthly
 WHERE adjustment = 'seasonally_adjusted' AND judgment = 'current' AND field = '合計'
   AND survey_month >= DATE '2026-01-01'
 ORDER BY survey_month, region;

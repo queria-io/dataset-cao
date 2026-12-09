@@ -10,35 +10,31 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
+vars:
+  public_names: true
+
 models:
   cao:
     +database: cao
     +materialized: table
+    # raw は取得したまま、stg は型付けと列名の付け替え。どちらも mart の SQL に展開し、テーブルは作らない
     plans:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: view
-      mart:
-        +materialized: table
+        +materialized: ephemeral
     economy_watchers:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: view
-      mart:
-        +materialized: table
-    pref_accounts:
+        +materialized: ephemeral
+    prefectural_accounts:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: view
-      mart:
-        +materialized: table
-    sna:
+        +materialized: ephemeral
+    national_accounts:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: view
-      mart:
-        +materialized: table
+        +materialized: ephemeral

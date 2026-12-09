@@ -7,7 +7,7 @@ select
     region,
     field,
     nullif(sector, '') as sector,
-    cast(di as double) as di,
+    cast(di as double) as diffusion_index,
     source_sha256,
     source_sheet,
     cast(source_row as integer) as source_row

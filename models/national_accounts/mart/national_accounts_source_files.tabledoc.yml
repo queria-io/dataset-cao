@@ -1,0 +1,39 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 元のファイル
+  en: Source files
+description:
+  ja: |-
+    gdp_expenditure_quarterly を作った元のファイル（四半期別 GDP 速報の統計表（CSV））の一覧です。1 行が 1 つのファイルで、取得した URL・掲載ページ・取得日時と、ファイルの sha256 を持ちます。
+
+    - gdp_expenditure_quarterly の source_sha256 がこのテーブルの sha256 を指します
+    - source_url は統計表の CSV、page_url はその速報の統計表一覧のページです
+    - ファイル本体は保存していません。source_url から取得できます
+  en: |-
+    The list of files from which gdp_expenditure_quarterly was built: the statistical tables (CSV) of the Quarterly Estimates of GDP. Each row is one file, with the retrieved URL, the page that links it, the retrieval time, and the sha256 of the file.
+
+    - source_sha256 in gdp_expenditure_quarterly refers to the sha256 of this table
+    - source_url is the CSV of the statistical table, and page_url is the page listing the statistical tables of that release
+    - The files themselves are not stored. They can be downloaded from source_url
+primary_key: [source_url]
+sources: [files_sokuhou]
+columns:
+  - name: source_url
+    title: ファイルの URL
+  - name: page_url
+    title: 掲載ページの URL
+  - name: sha256
+    title: ファイルの sha256
+  - name: bytes
+    title: バイト数
+  - name: media_type
+    title: メディアタイプ
+  - name: retrieved_at
+    title: 取得した日時
+    description: UTC
+  - name: etag
+    title: ETag
+    description: 取得したときの応答の ETag ヘッダー。無ければ NULL
+  - name: last_modified
+    title: Last-Modified
+    description: 取得したときの応答の Last-Modified ヘッダー。無ければ NULL

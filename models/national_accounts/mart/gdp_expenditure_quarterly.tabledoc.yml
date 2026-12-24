@@ -67,5 +67,3 @@ columns:
   - name: source_row
     title: 元の行番号
     description: 値を読んだ CSV の行番号（1 始まり）
-metrics:
-  - {name: value, expr: value}

@@ -23,43 +23,87 @@ sources:
     url: https://www5.cao.go.jp/keizai3/watcher_index.html
 columns:
   - name: survey_month
-    title: 調査月
-    description: 調査した月の 1 日
+    title:
+      ja: 調査月
+      en: Survey month
+    description:
+      ja: 調査した月の 1 日
+      en: 1st day of the survey month
   - name: release_date
-    title: 公表日
+    title:
+      ja: 公表日
+      en: Publication date
   - name: judgment
-    title: 判断
-    description: current（現状判断）・outlook（先行き判断）
+    title:
+      ja: 判断
+      en: Judgment
+    description:
+      ja: current（現状判断）・outlook（先行き判断）
+      en: current (current conditions assessment), outlook (future conditions assessment)
     dimension: categorical
   - name: region
-    title: 地域
-    description: 北海道・東北・北関東・南関東・甲信越・東海・北陸・近畿・中国・四国・九州・沖縄
+    title:
+      ja: 地域
+      en: Area
+    description:
+      ja: 北海道・東北・北関東・南関東・甲信越・東海・北陸・近畿・中国・四国・九州・沖縄
+      en: Hokkaido, Tohoku, North Kanto, South Kanto, Koshinetsu, Tokai, Hokuriku, Kinki, Chugoku, Shikoku, Kyushu, Okinawa
   - name: field
-    title: 分野
-    description: 家計動向関連・企業動向関連・雇用関連
+    title:
+      ja: 分野
+      en: Field
+    description:
+      ja: 家計動向関連・企業動向関連・雇用関連
+      en: Household activity-related, corporate activity-related, employment-related
     dimension: categorical
   - name: mark
-    title: 判断の記号
+    title:
+      ja: 判断の記号
+      en: Judgment symbol
     description: ◎・○・□・▲・×
     dimension: categorical
   - name: assessment
-    title: 判断
-    description: 良くなっている・やや良くなっている・変わらない・やや悪くなっている・悪くなっている
+    title:
+      ja: 判断
+      en: Judgment
+    description:
+      ja: 良くなっている・やや良くなっている・変わらない・やや悪くなっている・悪くなっている
+      en: Improving, somewhat improving, unchanged, somewhat worsening, worsening
     dimension: categorical
   - name: industry
-    title: 業種・職種
-    description: 例：百貨店（売場主任）、一般機械器具製造業（経営者）
+    title:
+      ja: 業種・職種
+      en: Industry or occupation
+    description:
+      ja: 例：百貨店（売場主任）、一般機械器具製造業（経営者）
+      en: 'Examples: "百貨店（売場主任）" (department store (sales floor supervisor)), "一般機械器具製造業（経営者）" (general machinery manufacturing (manager))'
     dimension: categorical
   - name: reason
-    title: 判断の理由
-    description: 来客数の動き・販売量の動き・受注量や販売量の動き など。先行き判断の行は NULL
+    title:
+      ja: 判断の理由
+      en: Reason for judgment
+    description:
+      ja: 来客数の動き・販売量の動き・受注量や販売量の動き など。先行き判断の行は NULL
+      en: Movement in customer numbers, sales volume, order and sales volume, etc. NULL for rows of outlook judgments
     dimension: categorical
   - name: comment
-    title: コメント
-    description: 判断の理由の説明と具体的な状況
+    title:
+      ja: コメント
+      en: Comment
+    description:
+      ja: 判断の理由の説明と具体的な状況
+      en: Explanation of the reason for the judgment and the specific circumstances
   - name: line_number
-    title: 行番号
-    description: 公表された CSV の中の行番号。同じ月・同じ判断の中で一意
+    title:
+      ja: 行番号
+      en: Row number
+    description:
+      ja: 公表された CSV の中の行番号。同じ月・同じ判断の中で一意
+      en: Row number in the published CSV. Unique within the same month and the same judgment
   - name: source_sha256
-    title: 元のファイル
-    description: 回答を読んだ CSVの sha256。source_files の sha256 を指す
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: 回答を読んだ CSVの sha256。source_files の sha256 を指す
+      en: sha256 of the CSV from which the answer was read. Refers to sha256 in source_files

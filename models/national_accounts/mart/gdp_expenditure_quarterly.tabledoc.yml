@@ -23,47 +23,101 @@ primary_key: [measure, adjustment, frequency, period_start_date, item]
 sources: [files_sokuhou]
 columns:
   - name: release
-    title: 速報
-    description: 収録した速報。例：2026年4-6月期2次速報値
+    title:
+      ja: 速報
+      en: Preliminary report
+    description:
+      ja: 収録した速報。例：2026年4-6月期2次速報値
+      en: 'Preliminary release included. Example: 2nd preliminary figures for April-June 2026'
   - name: release_date
-    title: 公表日
+    title:
+      ja: 公表日
+      en: Publication date
   - name: measure
-    title: 系列
-    description: nominal（名目）・real（実質）・deflator（デフレーター）
+    title:
+      ja: 系列
+      en: Series
+    description:
+      ja: nominal（名目）・real（実質）・deflator（デフレーター）
+      en: nominal, real, deflator
     dimension: categorical
   - name: adjustment
-    title: 季節調整
-    description: original（原系列）・seasonally_adjusted（季節調整系列）
+    title:
+      ja: 季節調整
+      en: Seasonal adjustment
+    description:
+      ja: original（原系列）・seasonally_adjusted（季節調整系列）
+      en: original (original series), seasonally_adjusted (seasonally adjusted series)
     dimension: categorical
   - name: frequency
-    title: 周期
-    description: quarter（四半期）・fiscal_year（年度、4 月から翌年 3 月）・calendar_year（暦年）
+    title:
+      ja: 周期
+      en: Cycle
+    description:
+      ja: quarter（四半期）・fiscal_year（年度、4 月から翌年 3 月）・calendar_year（暦年）
+      en: quarter, fiscal_year (month 4 to month 3 of the following year), calendar_year
     dimension: categorical
   - name: year
-    title: 年
-    description: 四半期と暦年は暦年、年度は年度の始まる年
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 四半期と暦年は暦年、年度は年度の始まる年
+      en: Calendar year for quarters and calendar years; starting year for fiscal years
   - name: quarter
-    title: 四半期
-    description: 1 が 1-3 月期、4 が 10-12 月期。年度と暦年は NULL
+    title:
+      ja: 四半期
+      en: Quarter
+    description:
+      ja: 1 が 1-3 月期、4 が 10-12 月期。年度と暦年は NULL
+      en: 1 is the quarter of months 1-3, 4 is the quarter of months 10-12. NULL for fiscal and calendar years
   - name: period_start_date
-    title: 期の初日
-    description: 四半期はその期の最初の月の 1 日、年度は 4 月 1 日、暦年は 1 月 1 日
+    title:
+      ja: 期の初日
+      en: First day of period
+    description:
+      ja: 四半期はその期の最初の月の 1 日、年度は 4 月 1 日、暦年は 1 月 1 日
+      en: For quarters, the 1st day of the first month of the period; for fiscal years, April 1; for calendar years, January 1
   - name: item
-    title: 項目
-    description: 統計表の見出しの階層を「 > 」で連結したもの。例：国内総生産(支出側)、民間最終消費支出 > 家計最終消費支出、財貨・サービス > 輸出
+    title:
+      ja: 項目
+      en: Item
+    description:
+      ja: 統計表の見出しの階層を「 > 」で連結したもの。例：国内総生産(支出側)、民間最終消費支出 > 家計最終消費支出、財貨・サービス > 輸出
+      en: Heading hierarchy of the statistical table joined with " > ". E.g. "国内総生産(支出側)" (gross domestic product, expenditure side), "民間最終消費支出 > 家計最終消費支出" (private final consumption expenditure > household final consumption expenditure), "財貨・サービス > 輸出" (goods and services > exports)
     dimension: categorical
   - name: item_level
-    title: 項目の階層
-    description: item の階層の深さ。1 が最上位
+    title:
+      ja: 項目の階層
+      en: Item hierarchy level
+    description:
+      ja: item の階層の深さ。1 が最上位
+      en: Depth of the item hierarchy. 1 is the top level
   - name: value
-    title: 値
-    description: 単位は unit
+    title:
+      ja: 値
+      en: Value
+    description:
+      ja: 単位は unit
+      en: The unit is unit
   - name: unit
-    title: 単位
-    description: 名目は 10億円、実質は「2020暦年連鎖価格、10億円」、デフレーターは「2020暦年=100」のように、統計表に書かれた単位
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 名目は 10億円、実質は「2020暦年連鎖価格、10億円」、デフレーターは「2020暦年=100」のように、統計表に書かれた単位
+      en: Unit as written in the statistical table, such as "10億円" (billion yen) for nominal values, "2020暦年連鎖価格、10億円" (chained 2020 calendar year prices, billion yen) for real values, and "2020暦年=100" (calendar year 2020=100) for deflators
   - name: source_sha256
-    title: 元のファイル
-    description: 値を読んだファイルの sha256。source_files の sha256 を指す
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: 値を読んだファイルの sha256。source_files の sha256 を指す
+      en: sha256 of the file from which the value was read. Refers to sha256 in source_files
   - name: source_row
-    title: 元の行番号
-    description: 値を読んだ CSV の行番号（1 始まり）
+    title:
+      ja: 元の行番号
+      en: Source row number
+    description:
+      ja: 値を読んだ CSV の行番号（1 始まり）
+      en: CSV row number from which the value was read (starting at 1)

@@ -24,54 +24,114 @@ description:
 sources: [files_kenmin]
 columns:
   - name: release
-    title: 公表
-    description: 収録した公表の最新年度。例：2023年度
+    title:
+      ja: 公表
+      en: Publication
+    description:
+      ja: 収録した公表の最新年度。例：2023年度
+      en: 'Latest fiscal year of the publications included. Example: FY2023'
   - name: table_kind
-    title: 表の種類
-    description: summary（総括表）・main_series（主要系列表）
+    title:
+      ja: 表の種類
+      en: Table type
+    description:
+      ja: summary（総括表）・main_series（主要系列表）
+      en: summary (summary table), main_series (main series table)
     dimension: categorical
   - name: table_number
-    title: 表番号
-    description: 総括表・主要系列表それぞれの中の番号
+    title:
+      ja: 表番号
+      en: Table number
+    description:
+      ja: 総括表・主要系列表それぞれの中の番号
+      en: Number within each of the summary tables and main series tables
   - name: table_title
-    title: 表題
-    description: 統計表の表題（括弧と数字は半角）。例：県内総生産(生産側、名目)※支出側も同じ、1人当たり県民所得、経済活動別県内総生産(名目)
+    title:
+      ja: 表題
+      en: Title
+    description:
+      ja: 統計表の表題（括弧と数字は半角）。例：県内総生産(生産側、名目)※支出側も同じ、1人当たり県民所得、経済活動別県内総生産(名目)
+      en: Title of the statistical table (parentheses and digits are half-width). E.g. "県内総生産(生産側、名目)※支出側も同じ" (gross prefectural product, production side, nominal; same for expenditure side), "1人当たり県民所得" (per capita prefectural income), "経済活動別県内総生産(名目)" (gross prefectural product by economic activity, nominal)
     dimension: categorical
   - name: item
-    title: 項目
-    description: 主要系列表の見出しの階層を「 > 」で連結したもの。総括表の行は NULL
+    title:
+      ja: 項目
+      en: Item
+    description:
+      ja: 主要系列表の見出しの階層を「 > 」で連結したもの。総括表の行は NULL
+      en: Heading hierarchy of the main series table joined with " > ". NULL for summary table rows
     dimension: categorical
   - name: item_level
-    title: 項目の階層
-    description: item の階層の深さ。1 が最上位。総括表の行は 0
+    title:
+      ja: 項目の階層
+      en: Item hierarchy level
+    description:
+      ja: item の階層の深さ。1 が最上位。総括表の行は 0
+      en: Depth of the item hierarchy. 1 is the top level. Rows of the summary table are 0
   - name: area_type
-    title: 地域の種類
-    description: prefecture（都道府県）・national（全県計）・block（地域ブロック）・designated_city（政令指定都市）
+    title:
+      ja: 地域の種類
+      en: Area type
+    description:
+      ja: prefecture（都道府県）・national（全県計）・block（地域ブロック）・designated_city（政令指定都市）
+      en: prefecture, national (total of all prefectures), block (regional block), designated_city
     dimension: categorical
   - name: area_name
-    title: 地域名
+    title:
+      ja: 地域名
+      en: Area name
   - name: prefecture_code
-    title: 都道府県コード
-    description: 2 桁（JIS X 0401）。都道府県の行だけ
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 2 桁（JIS X 0401）。都道府県の行だけ
+      en: 2 digits (JIS X 0401). Only prefecture rows
     entity: prefecture
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: 6 桁の全国地方公共団体コード。政令指定都市の行だけ
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6 桁の全国地方公共団体コード。政令指定都市の行だけ
+      en: 6-digit local government code. Only rows of designated cities
     entity: city
   - name: fiscal_year
-    title: 年度
+    title:
+      ja: 年度
+      en: Fiscal year
   - name: value
-    title: 値
-    description: 単位は unit
+    title:
+      ja: 値
+      en: Value
+    description:
+      ja: 単位は unit
+      en: The unit is unit
   - name: unit
-    title: 単位
-    description: 100万円・千円・人。デフレーターは NULL
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 100万円・千円・人。デフレーターは NULL
+      en: Million yen, thousand yen or persons. Deflators are NULL
   - name: source_sha256
-    title: 元のファイル
-    description: 値を読んだファイルの sha256。source_files の sha256 を指す
+    title:
+      ja: 元のファイル
+      en: Source file
+    description:
+      ja: 値を読んだファイルの sha256。source_files の sha256 を指す
+      en: sha256 of the file from which the value was read. Refers to sha256 in source_files
   - name: source_sheet
-    title: 元のシート
-    description: 値を読んだ Excel のシート名
+    title:
+      ja: 元のシート
+      en: Source sheet
+    description:
+      ja: 値を読んだ Excel のシート名
+      en: Excel sheet name from which the value was read
   - name: source_row
-    title: 元の行番号
-    description: 値を読んだ Excel の行番号（1 始まり）
+    title:
+      ja: 元の行番号
+      en: Source row number
+    description:
+      ja: 値を読んだ Excel の行番号（1 始まり）
+      en: Excel row number from which the value was read (starting at 1)

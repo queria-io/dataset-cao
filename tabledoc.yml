@@ -75,10 +75,18 @@ schemas:
       ja: 白書
       en: White papers
   - name: plans
-    title: 計画・通知等
+    title:
+      ja: 計画・通知等
+      en: Plans and notices
   - name: national_accounts
-    title: 四半期別GDP速報
+    title:
+      ja: 四半期別GDP速報
+      en: Quarterly estimates of GDP
   - name: prefectural_accounts
-    title: 県民経済計算
+    title:
+      ja: 県民経済計算
+      en: Prefectural accounts
   - name: economy_watchers
-    title: 景気ウォッチャー調査
+    title:
+      ja: 景気ウォッチャー調査
+      en: Economy Watchers Survey

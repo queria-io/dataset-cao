@@ -10,7 +10,7 @@ import logging
 
 from dbt.cli.main import dbtRunner
 
-from pipelines import plans
+from pipelines import plans, white_papers
 from pipelines.economy_watchers import download_economy_watchers
 from pipelines.pref_accounts import download_pref_accounts
 from pipelines.sna import download_sna
@@ -41,6 +41,8 @@ def main():
     logger.info("4/5: plans (行政事業レビューが挙げる計画・通知等)")
     plans.download_plans()
     plans.build_plans_parquet()
+    logger.info("white_papers (白書)")
+    white_papers.download_white_papers()
     logger.info("5/5: dbt build")
     dbt_build()
 

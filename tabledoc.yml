@@ -14,29 +14,52 @@ description:
     Source: Compiled from the Cabinet Office National Accounts (GDP Statistics) and the Cabinet Office Economy Watchers Survey (https://www.esri.cao.go.jp/jp/sna/menu.html, https://www5.cao.go.jp/keizai3/watcher/watcher_menu.html)
 image: cover.png
 topics:
-  - 内閣府
-  - 国民経済計算
-  - GDP
-  - 国内総生産
-  - 四半期別GDP速報
-  - QE
-  - 実質GDP
-  - 名目GDP
-  - デフレーター
-  - 民間最終消費支出
-  - 設備投資
-  - 県民経済計算
-  - 県内総生産
-  - 県民所得
-  - 1人当たり県民所得
-  - 経済活動別
-  - 景気ウォッチャー調査
-  - 景気ウォッチャー
-  - 街角景気
-  - DI
-  - 景気判断
-  - 行政事業レビュー
-  - 計画・通知等
+  ja:
+    - 内閣府
+    - 国民経済計算
+    - GDP
+    - 国内総生産
+    - 四半期別GDP速報
+    - QE
+    - 実質GDP
+    - 名目GDP
+    - デフレーター
+    - 民間最終消費支出
+    - 設備投資
+    - 県民経済計算
+    - 県内総生産
+    - 県民所得
+    - 1人当たり県民所得
+    - 経済活動別
+    - 景気ウォッチャー調査
+    - 景気ウォッチャー
+    - 街角景気
+    - DI
+    - 景気判断
+    - 行政事業レビュー
+    - 計画・通知等
+  en:
+    - Cabinet Office
+    - national accounts
+    - GDP
+    - gross domestic product
+    - quarterly GDP estimates
+    - QE
+    - real GDP
+    - nominal GDP
+    - deflators
+    - private consumption
+    - capital investment
+    - prefectural accounts
+    - gross prefectural product
+    - prefectural income
+    - prefectural income per capita
+    - by economic activity
+    - Economy Watchers Survey
+    - DI
+    - economic assessment
+    - administrative project review
+    - plans and notices
 language: ja
 licenses:
   - JP-PDL-1.0

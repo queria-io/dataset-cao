@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: national_accounts
+title:
+  ja: 四半期別GDP速報
+  en: Quarterly estimates of GDP

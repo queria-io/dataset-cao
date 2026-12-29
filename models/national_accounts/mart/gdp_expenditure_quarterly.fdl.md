@@ -1,4 +1,6 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+---
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: national_accounts.gdp_expenditure_quarterly
 title:
   ja: 国内総生産（支出側）と各需要項目
   en: Gross domestic product (expenditure approach) and demand components
@@ -121,3 +123,13 @@ columns:
     description:
       ja: 値を読んだ CSV の行番号（1 始まり）
       en: CSV row number from which the value was read (starting at 1)
+---
+# 国内総生産（支出側）と各需要項目
+
+内閣府の四半期別 GDP 速報の、国内総生産（支出側）と各需要項目です。最新の速報の名目・実質の実額とデフレーターを、四半期・年度・暦年で収録します。1 行が 1 項目の 1 期です。
+
+- measure で名目（nominal）・実質（real）・デフレーター（deflator）を、adjustment で原系列（original）と季節調整系列（seasonally_adjusted）を、frequency で四半期・年度・暦年を選びます。年度と暦年は原系列だけです
+- 季節調整系列の実額は年率で表示しています（四半期の値を 4 倍した水準）。原系列の四半期の実額は年率ではありません
+- 実質は連鎖方式で、基準年は unit に書かれています。連鎖方式のため、実質の内訳を合計しても合計に一致しません
+- item は「民間最終消費支出 > 家計最終消費支出」のように、統計表の見出しの階層を「 > 」で連結したものです。合計と内訳の行が並んでいるので、合計すると重複します
+- 季節調整系列は速報のたびに 1994 年まで遡って改定され、原系列も直近の数年が改定されます。release が収録した速報です

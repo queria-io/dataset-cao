@@ -1,0 +1,119 @@
+{
+  "name": "cao",
+  "title": {
+    "ja": "内閣府",
+    "en": "Cabinet Office"
+  },
+  "description": {
+    "ja": "内閣府が公開する経済統計です。四半期別 GDP 速報（1994 年から）、県民経済計算、景気ウォッチャー調査の DI とコメントを収録しています。行政事業レビューのシートが挙げる内閣府のサイトの PDF も、ページごとの本文を持ちます。毎月、最新の公表を取得します。\n\n出典：内閣府 国民経済計算（GDP統計）、内閣府 景気ウォッチャー調査（https://www.esri.cao.go.jp/jp/sna/menu.html、https://www5.cao.go.jp/keizai3/watcher/watcher_menu.html）を加工して作成",
+    "en": "Economic statistics published by the Cabinet Office: the Quarterly Estimates of GDP (from 1994), the Annual Report on Prefectural Accounts, and the diffusion indexes and comments of the Economy Watchers Survey. It also has the text of each page of the Cabinet Office PDFs cited by the Administrative Project Review sheets. The latest release is retrieved every month.\n\nSource: Compiled from the Cabinet Office National Accounts (GDP Statistics) and the Cabinet Office Economy Watchers Survey (https://www.esri.cao.go.jp/jp/sna/menu.html, https://www5.cao.go.jp/keizai3/watcher/watcher_menu.html)"
+  },
+  "image": "cover.png",
+  "topics": {
+    "ja": [
+      "内閣府",
+      "国民経済計算",
+      "GDP",
+      "国内総生産",
+      "四半期別GDP速報",
+      "QE",
+      "実質GDP",
+      "名目GDP",
+      "デフレーター",
+      "民間最終消費支出",
+      "設備投資",
+      "県民経済計算",
+      "県内総生産",
+      "県民所得",
+      "1人当たり県民所得",
+      "経済活動別",
+      "景気ウォッチャー調査",
+      "景気ウォッチャー",
+      "街角景気",
+      "DI",
+      "景気判断",
+      "行政事業レビュー",
+      "計画・通知等"
+    ],
+    "en": [
+      "Cabinet Office",
+      "national accounts",
+      "GDP",
+      "gross domestic product",
+      "quarterly GDP estimates",
+      "QE",
+      "real GDP",
+      "nominal GDP",
+      "deflators",
+      "private consumption",
+      "capital investment",
+      "prefectural accounts",
+      "gross prefectural product",
+      "prefectural income",
+      "prefectural income per capita",
+      "by economic activity",
+      "Economy Watchers Survey",
+      "DI",
+      "economic assessment",
+      "administrative project review",
+      "plans and notices"
+    ]
+  },
+  "language": "ja",
+  "licenses": [
+    "JP-PDL-1.0"
+  ],
+  "sources": [
+    {
+      "id": "white_papers",
+      "title": "内閣府の白書",
+      "url": "https://www5.cao.go.jp/keizai3/whitepaper.html"
+    },
+    {
+      "id": "rssystem",
+      "title": "行政事業レビュー見える化サイト（行政改革推進本部事務局）",
+      "url": "https://rssystem.go.jp"
+    },
+    {
+      "id": "menu",
+      "title": "内閣府 国民経済計算（GDP統計）",
+      "url": "https://www.esri.cao.go.jp/jp/sna/menu.html"
+    },
+    {
+      "id": "files_sokuhou",
+      "title": "内閣府 四半期別GDP速報 統計表",
+      "url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/files_sokuhou.html"
+    },
+    {
+      "id": "files_kenmin",
+      "title": "内閣府 県民経済計算",
+      "url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/kenmin/files/files_kenmin.html"
+    },
+    {
+      "id": "watcher_menu",
+      "title": "内閣府 景気ウォッチャー調査",
+      "url": "https://www5.cao.go.jp/keizai3/watcher/watcher_menu.html"
+    }
+  ],
+  "contributors": [
+    {
+      "id": "cao",
+      "title": "内閣府",
+      "url": "https://www.cao.go.jp/",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "spatial_coverage": [
+    "JP"
+  ],
+  "update_frequency": "monthly",
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "fdl:id": "01a2b0b6-48ba-7b84-941b-679cac293582",
+  "repository": "https://github.com/queria-io/dataset-cao",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}

@@ -1,4 +1,6 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+---
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: economy_watchers.diffusion_indexes_by_region_monthly
 title:
   ja: 景気ウォッチャー調査 DI
   en: Economy Watchers Survey diffusion indexes
@@ -90,3 +92,13 @@ columns:
     description:
       ja: 値を読んだ Excel の行番号（1 始まり）
       en: Excel row number from which the value was read (starting at 1)
+---
+# 景気ウォッチャー調査 DI
+
+内閣府の景気ウォッチャー調査の DI（景気の現状判断・先行き判断）の推移です。1 行が 1 系列の 1 か月です。
+
+- adjustment が seasonally_adjusted の行は季節調整値で、全国の分野別（2002 年 1 月から）と地域別の合計を持ちます。original の行は原数値で、全国の分野・業種別（2000 年 1 月から）と、地域別の合計・家計動向関連（2000 年 10 月から）を持ちます
+- judgment は current（現状判断、3 か月前と比較した方向性）、outlook（先行き判断、2〜3 か月先の方向性）、current_level（現状判断の水準）です
+- DI は 5 段階の回答に点数（良くなっている 1、やや良くなっている 0.75、変わらない 0.5、やや悪くなっている 0.25、悪くなっている 0）を付けて、構成比を掛けて合計したものです。50 が横ばいを表します
+- 全国の行は region が 全国 です。field が 合計 の行は家計動向関連・企業動向関連・雇用関連を合わせた値です。sector は業種で、分野全体の行は NULL です
+- 季節調整値は年に一度遡って改定されます

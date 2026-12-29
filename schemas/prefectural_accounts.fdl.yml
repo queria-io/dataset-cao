@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: prefectural_accounts
+title:
+  ja: 県民経済計算
+  en: Prefectural accounts

@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: economy_watchers
+title:
+  ja: 景気ウォッチャー調査
+  en: Economy Watchers Survey
